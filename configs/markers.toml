@@ -1,0 +1,35 @@
+# Marker layout: sst/markers.py ve blender/build_scene.py bu dosyayı okur.
+# Koordinatlar BODY FRAME (B) içinde, mm: origin CG, x buruna, y sağa, z aşağı.
+#
+# Çevresel açı φ, gövde x ekseni etrafında +y'den +z'ye doğru ölçülür (right-hand rule):
+#   φ = 0° sağ (+y),  90° alt (+z),  180° sol (−y),  270° üst (−z).
+#   Yüzey noktası: (x, R·cos φ, R·sin φ)
+
+family = "tag36h11"
+tag_size_mm = 120.0          # siyah karenin kenarı = detector'ın bulduğu 4 corner arası (8 hücre, hücre 15 mm)
+margin_cells = 1             # siyah karenin çevresindeki beyaz quiet zone (hücre)
+body_radius_mm = 254.05      # silindir yarıçapı (D/2)
+surface_offset_mm = 0.1      # patch gövdenin bu kadar dışında (z-fighting olmasın). Corner'lar bu yarıçapta
+texture_px_per_cell = 32     # texture çözünürlüğü (10 hücre × 32 = 320 px)
+
+# Silindir bölgesi x_B: -1123,2 … +570,5 mm. Patch eksen boyunca 150 mm (120 + 2·15) yer kaplar.
+# 4 halka × 8 tag, halkalar 22,5° kaydırılmış (staggered): her roll açısında kameraya dönük tag olsun.
+[[rings]]
+x_mm = 380.0
+count = 8
+phase_deg = 0.0
+
+[[rings]]
+x_mm = -60.0
+count = 8
+phase_deg = 22.5
+
+[[rings]]
+x_mm = -500.0
+count = 8
+phase_deg = 0.0
+
+[[rings]]
+x_mm = -940.0
+count = 8
+phase_deg = 22.5

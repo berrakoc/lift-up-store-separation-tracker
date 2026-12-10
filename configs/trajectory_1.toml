@@ -1,0 +1,40 @@
+# Reference trajectory 1: Kalman / EMA TUNING için (Adım 13). Değerlendirme trajectory_2'de yapılır.
+# Platform frame (P): x ileri, y sağ kanat, z AŞAĞI. X, Y, Z mm; roll, pitch, yaw derece. Hepsi t = 0'da 0.
+# Her eksen = accel (½·a·t²) + ramp (v·(t − τ(1 − e^(−t/τ)))) + bump (A·e^(−kt)·(1 − cos 2πft)).  sst/trajectory.py
+# ALGORİTMA TEST senaryosudur, gerçek bir ayrılma değildir: Eglin deneyiyle uyuşmaz (açıların yönü dahil).
+# Gerçeğe yakın senaryolar: trajectory_eglin, scenario_6dof.
+
+name = "trajectory_1"
+duration_s = 1.0
+
+[X]                     # drag: uçak hızını korur, store yavaşlar -> geriye (aft) kayar
+accel = -2000.0         # mm/s²  (q·S·Cd/m, Cd ≈ 0,4)  -> 1 s'de ≈ -1,0 m
+
+[Y]                     # küçük yan kuvvet (outboard)
+accel = 600.0           # mm/s²  -> 1 s'de ≈ +0,3 m
+
+[Z]                     # ejector + yerçekimi
+accel = 9810.0          # mm/s²  g
+ramp_rate = 3700.0      # mm/s   ejector stroke sonu hızı (PID94: 53 kN, 0,1 m)
+ramp_tau = 0.02         # s      hız ~60 ms'de oturur (PID94: ejector ~0,06 s)
+
+[roll]
+ramp_rate = -25.0       # °/s
+ramp_tau = 0.15
+bump_amp = 3.0          # °
+bump_decay = 2.0        # 1/s
+bump_freq = 2.0         # Hz
+
+[pitch]                 # ejector önce burnu kaldırır (bump > 0), sonra aerodinamik pitch-down (ramp < 0)
+ramp_rate = -10.0
+ramp_tau = 0.1
+bump_amp = 2.5
+bump_decay = 4.0
+bump_freq = 1.5
+
+[yaw]
+ramp_rate = 6.0
+ramp_tau = 0.1
+bump_amp = 1.5
+bump_decay = 2.0
+bump_freq = 1.2

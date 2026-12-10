@@ -1,0 +1,52 @@
+# Scene tanımı: blender/build_scene.py bu dosyayı okur.
+# Bütün konumlar ve yönler PLATFORM FRAME (P) içinde ve mm cinsindendir: x ileri, y sağ kanat, z AŞAĞI.
+# Origin: store'un release öncesi CG'si. Ayrıntı: docs/DATA_CONTRACT.md
+
+[store]
+mesh = "assets/eglin_body_mm.obj"       # body frame'de, mm (freecad/prepare_model.py üretir)
+markers = "configs/markers.toml"         # AprilTag layout (texture'lar: python -m sst.markers)
+color = [0.6, 0.6, 0.6]                  # düz gri, roughness 0,5
+
+[render]
+width = 1920
+height = 1080
+engine = "BLENDER_EEVEE"
+samples = 16                             # EEVEE TAA sample sayısı (hız / kenar yumuşaklığı dengesi)
+view_transform = "Standard"              # AgX/Filmic kontrastı sıkıştırır. Marker'ın siyah-beyazı bozulmasın
+
+[camera]
+lens_mm = 24.0
+sensor_width_mm = 36.0                   # sensor_fit HORIZONTAL olarak zorlanır, K bu varsayımla hesaplanır
+# Camera placement (Adım 6 framing study, configs/trajectory_1 ve _2 birlikte):
+#   - Landscape (image_down_hint = +z: aşağı görüntüde aşağı). Kamera uçağa bağlı: store'un 0,5 m
+#     yukarısında (z = -500), 4,5 m yanda (y = -4500).
+#   - Öncelikli pencere olan İLK 0,5 s'ye göre seçildi: iki trajectory'de de store 0,52 s boyunca kadrajda
+#     (kenar payı ≥ 40 px), 120 mm tag en kötü anda ≈ 26 px. Ejector ile düşüş 1 s'de ~8 m; 1 s'yi kadraja
+#     sığdırmak tag'i okunamaz boyuta düşürür. 0,5 s sonrası "ölçümün güvenilir kaldığı süre" olarak raporlanır.
+#   - Adım 4'teki ilk tahmin (4,2 m; hedef z = 1,2 m) kaba preview hareketine göreydi, trajectory_1'de 0,49 s'de taştı.
+position_mm = [0.0, -4500.0, -500.0]
+target_mm = [-300.0, 0.0, 1400.0]
+image_down_hint = [0.0, 0.0, 1.0]
+
+[light]
+strength = 2.0                           # Sun, W/m². 3,0'da store 255'e dayandı (clipping), tag beyazına pay kalsın
+direction = [0.3, 0.5, 1.0]              # ışığın GİTTİĞİ yön (P frame): aşağı, biraz sağa ve ileri
+
+[world]                                  # arka plan + ortam ışığı (marker kontrastını etkiler)
+type = "color"                           # "color" | "sky" | "hdri"
+color = [0.5, 0.5, 0.5]                  # type = "color": düz gri (referans veri setleri bununla)
+# type = "sky" örneği (fiziksel gökyüzü; Eglin koşulu 36 kPa ≈ 7,9 km irtifa):
+#   altitude_m = 7900.0, sun_elevation_deg = 35.0, sun_rotation_deg = 60.0, strength = 0.05
+#   strength > 0,1'de store ve tag beyazı 255'e dayanıyor (0,15'te görüntünün %12'si, 0,4'te %34'ü)
+# type = "hdri" örneği (Blender ile gelenler: sunrise, sunset, city, forest, courtyard, night, studio .exr):
+#   hdri = "sunrise.exr", strength = 1.0, rotation_deg = 0.0
+
+[dataset]                                # blender/render.py: asıl veri üretimi (Adım 7)
+fps = 800                                # ilk toplantıdaki yüksek hızlı kamera; 1 s = 801 frame (frame 1 = t 0)
+motion_blur_shutter = 0.5                # pozlama = 0,5 frame = 1/1600 s (≤ 1/fps şartı). En hızlı anda ~1 px blur
+video_fps = 30                           # video.mp4 oynatma hızı: 800/30 ≈ 27× slow motion
+
+[preview]                                # yalnızca blender/render_preview.py (hızlı göz kontrolü)
+duration_s = 1.0
+fps = 60
+resolution_percentage = 50               # 960x540: hızlı

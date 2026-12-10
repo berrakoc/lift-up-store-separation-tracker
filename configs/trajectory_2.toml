@@ -1,0 +1,37 @@
+# Reference trajectory 2: BAĞIMSIZ DEĞERLENDİRME için (Adım 13). Tuning'de kullanılmaz.
+# Aynı fonksiyon ailesi, farklı katsayılar (açıklamalar: configs/trajectory_1.toml).
+
+name = "trajectory_2"
+duration_s = 1.0
+
+[X]
+accel = -1500.0
+
+[Y]
+accel = -400.0
+
+[Z]
+accel = 9810.0
+ramp_rate = 3000.0
+ramp_tau = 0.03
+
+[roll]
+ramp_rate = 40.0
+ramp_tau = 0.2
+bump_amp = 5.0
+bump_decay = 1.5
+bump_freq = 2.5
+
+[pitch]
+ramp_rate = -14.0
+ramp_tau = 0.12
+bump_amp = 3.5
+bump_decay = 3.0
+bump_freq = 2.0
+
+[yaw]
+ramp_rate = -8.0
+ramp_tau = 0.12
+bump_amp = 2.0
+bump_decay = 1.5
+bump_freq = 1.5

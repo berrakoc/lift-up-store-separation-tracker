@@ -1,0 +1,25 @@
+# Python ortamı ve önbellekler
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Üretilen veriler: yalnızca küçük CSV/JSON dosyaları repoda tutulur
+data/**
+!data/*/
+!data/*/*.csv
+!data/*/*.json
+data/sessions/
+
+# Dışarıdan gelenler ve eski denemeler (büyük, kod değil)
+kaynaklar/
+arsiv/
+
+# Blender yedekleri, ofis kilit dosyaları
+*.blend1
+.~lock*
+
+# Betikle üretilen ağ modelleri
+assets/*.obj
+
+# Betikle üretilen marker texture'ları
+assets/markers/

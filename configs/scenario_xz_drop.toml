@@ -1,0 +1,11 @@
+# Senaryo: yalnızca X ve Z'de düşüş (açılar sabit). Platform frame: x ileri, z AŞAĞI. mm, s.
+name = "scenario_xz_drop"      # dosya adıyla aynı olmalı
+duration_s = 0.5               # öncelikli pencere
+
+[X]                            # drag: store uçağa göre geride kalır
+accel = -2000.0                # mm/s²  -> 0,5 s'de 0,25 m geri
+
+[Z]                            # ejector + yerçekimi
+accel = 9810.0                 # mm/s²  g
+ramp_rate = 3700.0             # mm/s   ejector'un verdiği hız
+ramp_tau = 0.02                # s      ejector itişi ~60 ms sürer

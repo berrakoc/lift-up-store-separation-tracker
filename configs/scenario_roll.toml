@@ -1,0 +1,15 @@
+# Senaryo: X-Z düşüşü + 0,5 s'de 180° roll (kanatlı mühimmatın ters dönmesi). Platform frame, mm, s, derece.
+name = "scenario_roll"         # dosya adıyla aynı olmalı
+duration_s = 0.5
+
+[X]
+accel = -2000.0
+
+[Z]
+accel = 9810.0
+ramp_rate = 3700.0
+ramp_tau = 0.02
+
+[roll]                         # gövde ekseni etrafında dönüş. + = sağ kanat aşağı
+ramp_rate = 450.0              # °/s: ulaşılan dönüş hızı
+ramp_tau = 0.1                 # s:   dönüş ~0,3 s'de bu hıza oturur (durgun başlar)

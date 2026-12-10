@@ -1,0 +1,56 @@
+# Reference trajectory: trajectory_eglin. sst/trajectory_fit.py ile ÜRETİLDİ, elle düzenlemeyin.
+# Kaynak veri: configs/eglin_pid94_exp.csv (Eglin test case, rüzgâr tüneli deneyi, ~0-0,33 s).
+# Her eksen accel + ramp + bump fonksiyon ailesine least squares ile fit edildi.
+# Öteleme: ejector (ramp) + sabit net ivme (bump yok). Açılar: hızlı sönen bump (decay >= 3 1/s).
+# 0,33-0,5 s fonksiyonun devamıdır (extrapolation), ölçüm değildir.
+
+name = "trajectory_eglin"
+duration_s = 0.5
+
+[X]                  # fit RMS = 1.16 mm
+accel = -9737.32
+ramp_rate = 5625.65
+ramp_tau = 1
+bump_amp = 0
+bump_decay = 0
+bump_freq = 1
+
+[Y]                  # fit RMS = 0.902 mm
+accel = 35106.9
+ramp_rate = -41004.4
+ramp_tau = 1
+bump_amp = 0
+bump_decay = 0
+bump_freq = 1
+
+[Z]                  # fit RMS = 5.27 mm
+accel = 3651.29
+ramp_rate = 3588.58
+ramp_tau = 0.035497
+bump_amp = 0
+bump_decay = 0
+bump_freq = 1
+
+[roll]                  # fit RMS = 0.0338 °
+accel = -1208.26
+ramp_rate = 515.517
+ramp_tau = 0.128456
+bump_amp = -89.3499
+bump_decay = 3
+bump_freq = 0.808618
+
+[pitch]                  # fit RMS = 0.05 °
+accel = -630.397
+ramp_rate = 170.098
+ramp_tau = 0.128172
+bump_amp = 3.63311
+bump_decay = 9.28379
+bump_freq = 2.5
+
+[yaw]                  # fit RMS = 0.0332 °
+accel = -1072.31
+ramp_rate = 892.681
+ramp_tau = 0.57166
+bump_amp = -90.8278
+bump_decay = 20
+bump_freq = 0.2
